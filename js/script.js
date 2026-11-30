@@ -1,14 +1,21 @@
+// Select the mobile menu button, sidebar, and overlay.
 const menuButton = document.getElementById("menuToggle");
 const sidebar = document.getElementById("mobileSidebar");
 const overlay = document.getElementById("sidebarOverlay");
+
+// Open or close the menu based on the open value.
 function setMenu(open) {
   sidebar.classList.toggle("active", open);
   overlay.classList.toggle("active", open);
   menuButton.setAttribute("aria-expanded", String(open));
   document.body.style.overflow = open ? "hidden" : "";
 }
+
+// Handle menu actions from the button, overlay, links, and Escape key.
 menuButton.addEventListener("click", () => setMenu(true));
-document.getElementById("closeSidebar").addEventListener("click", () => setMenu(false));
+document
+  .getElementById("closeSidebar")
+  .addEventListener("click", () => setMenu(false));
 overlay.addEventListener("click", () => setMenu(false));
 document.querySelectorAll(".sidebar-links a").forEach((link) => {
   link.addEventListener("click", () => setMenu(false));
@@ -19,68 +26,101 @@ document.addEventListener("keydown", (event) => {
 
 function updateDateTime() {
   const now = new Date();
-  const dateOptions = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
-  const timeOptions = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true };
-  document.getElementById("current-date").textContent = now.toLocaleDateString("en-IN", dateOptions);
-  document.getElementById("current-time").textContent = now.toLocaleTimeString("en-IN", timeOptions);
+  const dateOptions = {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  };
+  const timeOptions = {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  };
+  document.getElementById("current-date").textContent = now.toLocaleDateString(
+    "en-IN",
+    dateOptions,
+  );
+  document.getElementById("current-time").textContent = now.toLocaleTimeString(
+    "en-IN",
+    timeOptions,
+  );
 }
+
+// Show the date and time immediately, then update them every second.
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
-document.querySelectorAll(".stat-counter[data-target]").forEach((counter) => {
-  const target = Number(counter.dataset.target);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    counter.textContent = String(target);
-    return;
-  }
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const statCounters = [...document.querySelectorAll(".stat-counter[data-target]")];
+const skillCards = [...document.querySelectorAll(".skill-card")];
+
+// Smoothly count a value from zero to its target in 1.2 seconds.
+function animateValue(target, update) {
   const startTime = performance.now();
-  function countUp(time) {
+  function step(time) {
     const progress = Math.min((time - startTime) / 1200, 1);
-    counter.textContent = String(Math.floor(target * progress));
-    if (progress < 1) requestAnimationFrame(countUp);
-    else counter.textContent = String(target);
+    update(Math.floor(target * progress));
+    if (progress < 1) requestAnimationFrame(step);
+    else update(target);
   }
-  requestAnimationFrame(countUp);
+  requestAnimationFrame(step);
+}
+
+if (reducedMotion) {
+  statCounters.forEach((counter) => {
+    counter.textContent = counter.dataset.target;
+  });
+} else {
+  // Start each number or skill bar when it first appears on screen.
+  const counterObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+
+      if (element.matches(".stat-counter[data-target]")) {
+        animateValue(Number(element.dataset.target), (value) => {
+          element.textContent = String(value);
+        });
+      } else {
+        const progress = element.querySelector("progress");
+        const percent = element.querySelector(".progress-label strong");
+        const target = Number(progress.dataset.target);
+        animateValue(target, (value) => {
+          progress.value = value;
+          percent.textContent = `${value}%`;
+        });
+      }
+
+      observer.unobserve(element);
+    });
+  }, { threshold: 0.2 });
+
+  statCounters.forEach((counter) => counterObserver.observe(counter));
+  skillCards.forEach((card) => {
+    const progress = card.querySelector("progress");
+    progress.dataset.target = String(progress.value);
+    progress.value = 0;
+    card.querySelector(".progress-label strong").textContent = "0%";
+    counterObserver.observe(card);
+  });
+}
+
+// Toggle each FAQ answer and update its plus or minus icon.
+document.querySelectorAll(".faq-question").forEach((question) => {
+  question.addEventListener("click", () => {
+    const item = question.closest(".faq-item");
+    const open = !item.classList.contains("active");
+    const icon = question.querySelector(".faq-icon i");
+    item.classList.toggle("active", open);
+    question.setAttribute("aria-expanded", String(open));
+    icon.classList.toggle("fa-minus", open);
+    icon.classList.toggle("fa-plus", !open);
+  });
 });
 
-document.querySelectorAll(".skill-card").forEach((card) => {
-  const progress = card.querySelector("progress");
-  const percent = card.querySelector(".progress-label strong");
-  const target = progress.value;
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  progress.value = 0;
-  percent.textContent = "0%";
-  const startTime = performance.now();
-
-  function countSkill(time) {
-    const value = Math.min(
-      Math.floor(((time - startTime) / 1200) * target),
-      target,
-    );
-    progress.value = value;
-    percent.textContent = `${value}%`;
-    if (value < target) requestAnimationFrame(countSkill);
-  }
-
-  requestAnimationFrame(countSkill);
-});
-
-const faqAccordion = document.querySelector(".faq-accordion");
-faqAccordion.addEventListener("click", (event) => {
-  const question = event.target.closest(".faq-question");
-  if (!question) return;
-  const activeItem = question.closest(".faq-item");
-  const open = !activeItem.classList.contains("active");
-  const icon = activeItem.querySelector(".faq-icon i");
-  activeItem.classList.toggle("active", open);
-  question.setAttribute("aria-expanded", String(open));
-  activeItem.querySelector(".faq-answer").inert = !open;
-  icon.classList.toggle("fa-minus", open);
-  icon.classList.toggle("fa-plus", !open);
-});
-
+// Select the project cards, tabs, and slider controls.
 const projectCards = [...document.querySelectorAll(".project-card")];
 const projectTabs = [...document.querySelectorAll(".project-tab")];
 const projectCount = document.getElementById("projectCount");
@@ -89,9 +129,11 @@ const nextProject = document.getElementById("nextProject");
 let projectFilter = "all";
 let projectIndex = 0;
 
+// Show the filtered project and update the count and slider buttons.
 function showProject(index) {
   const matchingProjects = projectCards.filter(
-    (card) => projectFilter === "all" || card.dataset.category === projectFilter,
+    (card) =>
+      projectFilter === "all" || card.dataset.category === projectFilter,
   );
   projectIndex = index;
   if (projectIndex < 0) projectIndex = matchingProjects.length - 1;
@@ -104,6 +146,7 @@ function showProject(index) {
   nextProject.disabled = matchingProjects.length < 2;
 }
 
+// Change projects when a tab or previous/next button is clicked.
 projectTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     projectFilter = tab.dataset.filter;
@@ -119,6 +162,7 @@ previousProject.addEventListener("click", () => showProject(projectIndex - 1));
 nextProject.addEventListener("click", () => showProject(projectIndex + 1));
 showProject(0);
 
+// Show the selected project's image, title, and description in Quick View.
 const projectModal = document.getElementById("projectModal");
 const projectModalImage = document.getElementById("projectModalImage");
 document.querySelectorAll(".project-details").forEach((button) => {
@@ -129,11 +173,14 @@ document.querySelectorAll(".project-details").forEach((button) => {
     projectModalImage.alt = image.alt;
     document.getElementById("projectModalTitle").textContent =
       card.querySelector(".project-content h3").textContent;
-    document.getElementById("projectModalDescription").textContent =
-      card.querySelector(".project-description").textContent.trim();
+    document.getElementById("projectModalDescription").textContent = card
+      .querySelector(".project-description")
+      .textContent.trim();
     projectModal.showModal();
   });
 });
+
+// Close Quick View with the close button or a click on the backdrop.
 document.getElementById("closeProjectModal").addEventListener("click", () => {
   projectModal.close();
 });
@@ -146,11 +193,17 @@ const nameInput = document.getElementById("contactName");
 const messageInput = document.getElementById("contactMessage");
 const messageCount = document.getElementById("messageCount");
 const contactStatus = document.getElementById("contactStatus");
+
+// Clear old errors and update the message character count while typing.
 contactForm.addEventListener("input", (event) => {
   contactStatus.hidden = true;
-  if (event.target === nameInput || event.target === messageInput) event.target.setCustomValidity("");
-  if (event.target === messageInput) messageCount.textContent = String(messageInput.value.length);
+  if (event.target === nameInput || event.target === messageInput)
+    event.target.setCustomValidity("");
+  if (event.target === messageInput)
+    messageCount.textContent = String(messageInput.value.length);
 });
+
+// Validate the name, email, and message before showing the form status.
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = nameInput.value.trim();
@@ -160,10 +213,15 @@ contactForm.addEventListener("submit", (event) => {
   else if (name.length < 2) nameError = "Please enter at least 2 characters.";
   nameInput.setCustomValidity(nameError);
   messageInput.setCustomValidity(
-    message.length < 10 ? "Please enter a message with at least 10 characters." : "",
+    message.length < 10
+      ? "Please enter a message with at least 10 characters."
+      : "",
   );
-  if (!contactForm.reportValidity()) return;
-  contactStatus.textContent =
-    "Your details are valid. This form is not connected to message delivery yet; please reach me through LinkedIn.";
+  if (!contactForm.reportValidity()) {
+    contactStatus.textContent = "Please fill in all required details.";
+    contactStatus.hidden = false;
+    return;
+  }
+  contactStatus.textContent = "Details validated successfully.";
   contactStatus.hidden = false;
 });
