@@ -646,9 +646,18 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   accent-color: #fdc435;
 }
-.skill-progress progress::-webkit-progress-bar { background: rgba(37, 40, 43, 0.08); border-radius: 20px; }
-.skill-progress progress::-webkit-progress-value { background: #fdc435; border-radius: 20px; }
-.skill-progress progress::-moz-progress-bar { background: #fdc435; border-radius: 20px; }
+.skill-progress progress::-webkit-progress-bar {
+  background: rgba(37, 40, 43, 0.08);
+  border-radius: 20px;
+}
+.skill-progress progress::-webkit-progress-value {
+  background: #fdc435;
+  border-radius: 20px;
+}
+.skill-progress progress::-moz-progress-bar {
+  background: #fdc435;
+  border-radius: 20px;
+}
 .skill-card:hover {
   transform: translateY(-5px);
   background: linear-gradient(135deg, #ffffff, rgba(253, 196, 53, 0.12));
@@ -988,8 +997,70 @@ a { color: inherit; text-decoration: none; }
 }
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
+  max-width: 900px;
+  margin: 0 auto;
   gap: 25px;
+}
+.project-card[hidden] { display: none; }
+.project-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.project-tab {
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #25282b;
+  border: 1px solid rgba(37, 40, 43, 0.15);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.project-tab:hover,
+.project-tab.active {
+  background: #fdc435;
+  border-color: #fdc435;
+}
+.project-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0 35px;
+}
+.project-slider-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  color: #25282b;
+  border: 1px solid rgba(37, 40, 43, 0.15);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.project-slider-controls button:hover:not(:disabled) {
+  background: #fdc435;
+  border-color: #fdc435;
+}
+.project-slider-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#projectCount {
+  min-width: 42px;
+  color: #64676c;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 .project-card {
   display: flex;
@@ -1158,7 +1229,7 @@ a { color: inherit; text-decoration: none; }
   padding-top: 20px;
   margin-top: auto;
 }
-.project-live, .project-source, .github-explore {
+.project-live, .project-source, .project-details, .github-explore {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1194,8 +1265,78 @@ a { color: inherit; text-decoration: none; }
   border-color: #fdc435;
   transform: translateY(-2px);
 }
-.project-live i, .project-source i, .github-explore i { color: inherit; font-size: 14px; }
+.project-details {
+  background: #ffffff;
+  border: 1px solid rgba(37, 40, 43, 0.2);
+  color: #25282b;
+}
+.project-details:hover {
+  background: rgba(253, 196, 53, 0.15);
+  border-color: #fdc435;
+  transform: translateY(-2px);
+}
+.project-live i, .project-source i, .project-details i, .github-explore i {
+  color: inherit;
+  font-size: 14px;
+}
 .project-source .fa-github { font-size: 17px; }
+.project-modal {
+  margin: auto;
+  width: 92%;
+  max-width: 1100px;
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  color: #25282b;
+  background: #ffffff;
+  border: 1px solid rgba(37, 40, 43, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+.project-modal::backdrop { background: rgba(20, 23, 28, 0.6); }
+.project-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 30px;
+}
+.project-modal-image {
+  display: block;
+  width: 100%;
+  height: 58vh;
+  object-fit: contain;
+  background: #f4f5f7;
+  border-radius: 12px;
+}
+.project-modal-info {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+.project-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: #f4f5f7;
+  color: #25282b;
+  border: 0;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+.project-modal-content h3 {
+  margin: 0 42px 10px;
+  font-size: 26px;
+}
+.project-modal-info > p {
+  color: #64676c;
+  font-size: 14px;
+  line-height: 1.7;
+}
 .projects-github {
   display: flex;
   align-items: center;
@@ -2069,42 +2210,120 @@ a { color: inherit; text-decoration: none; }
     gap: 30px;
     padding: 55px 0;
   }
-  .hero-visual { height: 400px; }
-  .hero-description { font-size: 15px; }
-  .developer-tag { left: 0; padding: 10px 12px; }
-  .skills { padding: 55px 0; }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .skill-card { padding: 20px; }
-  .experience { padding: 55px 0; }
-  .experience-grid { gap: 18px; }
-  .experience-card { padding: 20px; }
-  .experience-column-heading h3 { font-size: 20px; }
-  .experience-card h4 { font-size: 19px; }
-  .education-stat { padding: 5px 10px; }
-  .current-learning { padding: 16px; }
-  .projects { padding: 55px 0; }
-  .projects-grid { gap: 18px; }
-  .project-visual { padding: 18px; }
-  .project-content { padding: 24px; }
-  .project-content h3 { font-size: 25px; }
-  .project-description { font-size: 13px; }
-  .project-live, .project-source { padding: 10px 12px; font-size: 12px; }
-  .contact { padding-block: 55px 35px; }
-  .contact-grid { gap: 35px; }
-  .contact-intro h3 { font-size: 48px; }
-  .contact-intro > i { font-size: 22px; }
-  .contact-form-wrapper { padding: 25px; }
-  .contact-description { font-size: 14px; }
-  .faq { padding: 55px 0; }
-  .faq-heading { margin-bottom: 35px; }
-  .faq-question { padding: 22px 25px; gap: 18px; }
-  .faq-answer-inner p { margin-left: 73px; margin-right: 25px; }
-  .faq-contact-banner { padding: 22px; }
-  .creative-footer .footer-main { padding: 30px; }
-  .creative-footer .footer-hero { padding: 55px 0; }
-  .creative-footer .footer-star { font-size: 30px; left: 5px; }
-  .creative-footer .footer-navigation { gap: 20px; }
-  .creative-footer .footer-bottom { padding: 20px 30px; }
+  .hero-visual {
+    height: 400px;
+  }
+  .hero-description {
+    font-size: 15px;
+  }
+  .developer-tag {
+    left: 0;
+    padding: 10px 12px;
+  }
+  .skills {
+    padding: 55px 0;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .skill-card {
+    padding: 20px;
+  }
+  .experience {
+    padding: 55px 0;
+  }
+  .experience-grid {
+    gap: 18px;
+  }
+  .experience-card {
+    padding: 20px;
+  }
+  .experience-column-heading h3 {
+    font-size: 20px;
+  }
+  .experience-card h4 {
+    font-size: 19px;
+  }
+  .education-stat {
+    padding: 5px 10px;
+  }
+  .current-learning {
+    padding: 16px;
+  }
+  .projects {
+    padding: 55px 0;
+  }
+  .projects-grid {
+    gap: 18px;
+  }
+  .project-visual {
+    padding: 18px;
+  }
+  .project-content {
+    padding: 24px;
+  }
+  .project-content h3 {
+    font-size: 25px;
+  }
+  .project-description {
+    font-size: 13px;
+  }
+  .project-live, .project-source, .project-details {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .contact {
+    padding-block: 55px 35px;
+  }
+  .contact-grid {
+    gap: 35px;
+  }
+  .contact-intro h3 {
+    font-size: 48px;
+  }
+  .contact-intro > i {
+    font-size: 22px;
+  }
+  .contact-form-wrapper {
+    padding: 25px;
+  }
+  .contact-description {
+    font-size: 14px;
+  }
+  .faq {
+    padding: 55px 0;
+  }
+  .faq-heading {
+    margin-bottom: 35px;
+  }
+  .faq-question {
+    padding: 22px 25px;
+    gap: 18px;
+  }
+  .faq-answer-inner p {
+    margin-left: 73px;
+    margin-right: 25px;
+  }
+  .faq-contact-banner {
+    padding: 22px;
+  }
+  .creative-footer .footer-main {
+    padding: 30px;
+  }
+  .creative-footer .footer-hero {
+    padding: 55px 0;
+  }
+  .creative-footer .footer-star {
+    font-size: 30px;
+    left: 5px;
+  }
+  .creative-footer .footer-navigation {
+    gap: 20px;
+  }
+  .creative-footer .footer-bottom {
+    padding: 20px 30px;
+  }
 }
 @media (max-width: 900px) {
   .nav-links { display: none; }
@@ -2155,6 +2374,21 @@ a { color: inherit; text-decoration: none; }
   .hero h1 { font-size: clamp(36px, 8vw, 58px); }
   .hero-description { margin: 0 auto 25px; }
   .hero .buttons { justify-content: center; }
+  .live-clock {
+    justify-content: center;
+    margin: 16px auto 0;
+  }
+  .clock-icon { display: none; }
+  .clock-details { align-items: center; }
+  #current-time {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+  }
+  #current-date {
+    font-size: 11px;
+    color: #6b7280;
+  }
   .hero-visual {
     width: 100%;
     max-width: 450px;
@@ -2201,6 +2435,11 @@ a { color: inherit; text-decoration: none; }
   .projects-grid { grid-template-columns: 1fr; gap: 22px; }
   .project-content { padding: 23px; }
   .project-content h3 { font-size: 27px; }
+  .project-modal-content {
+    gap: 16px;
+    padding: 20px;
+  }
+  .project-modal-image { height: 42vh; }
   .projects-github {
     flex-direction: column;
     align-items: flex-start;
@@ -2318,6 +2557,12 @@ a { color: inherit; text-decoration: none; }
   .experience-bottom h3 { font-size: 19px; }
   .projects-heading h2 { font-size: 30px; }
   .project-card { border-radius: 13px; }
+  .project-modal-content { padding: 16px; }
+  .project-modal-image { height: 34vh; }
+  .project-modal-content h3 {
+    margin: 0 36px 8px;
+    font-size: 22px;
+  }
   .project-visual { padding: 14px; }
   .project-number { font-size: 32px; }
   .project-content { padding: 18px; }
@@ -2326,6 +2571,11 @@ a { color: inherit; text-decoration: none; }
   .project-tags span { font-size: 10px; padding: 5px 8px; }
   .project-actions { gap: 8px; }
   .project-live, .project-source {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+  .project-details {
     flex: 1;
     padding: 10px 8px;
     font-size: 11px;

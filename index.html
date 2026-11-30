@@ -584,8 +584,34 @@
         <p>From ideas to code. From code to experiences.</p>
         <div class="projects-line"></div>
       </div>
-      <div class="projects-grid">
-        <article class="project-card">
+      <div class="project-tabs" role="group" aria-label="Filter projects">
+        <button
+          class="project-tab active"
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All Projects
+        </button>
+        <button
+          class="project-tab"
+          type="button"
+          data-filter="website"
+          aria-pressed="false"
+        >
+          Websites
+        </button>
+        <button
+          class="project-tab"
+          type="button"
+          data-filter="app"
+          aria-pressed="false"
+        >
+          Web Apps
+        </button>
+      </div>
+      <div class="projects-grid" aria-live="polite">
+        <article class="project-card" data-category="website">
           <div class="project-visual">
             <div class="project-visual-top">
               <span>AUTOMOTIVE WEBSITE</span>
@@ -650,10 +676,14 @@
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                 Source Code
               </a>
+              <button class="project-details" type="button">
+                Quick View
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="app">
           <div class="project-visual">
             <div class="project-visual-top">
               <span>HOSPITALITY WEBSITE</span>
@@ -718,9 +748,30 @@
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                 Source Code
               </a>
+              <button class="project-details" type="button">
+                Quick View
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </article>
+      </div>
+      <div
+        class="project-slider-controls"
+        role="group"
+        aria-label="Project slider controls"
+      >
+        <button
+          type="button"
+          id="previousProject"
+          aria-label="Previous project"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <span id="projectCount" aria-live="polite">1 / 2</span>
+        <button type="button" id="nextProject" aria-label="Next project">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
       </div>
       <div class="projects-github">
         <div class="github-info">
@@ -749,6 +800,27 @@
         </a>
       </div>
     </section>
+    <dialog
+      class="project-modal"
+      id="projectModal"
+      aria-labelledby="projectModalTitle"
+    >
+      <div class="project-modal-content">
+        <button
+          class="project-modal-close"
+          id="closeProjectModal"
+          type="button"
+          aria-label="Close project details"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <img class="project-modal-image" id="projectModalImage" alt="" />
+        <div class="project-modal-info">
+          <h3 id="projectModalTitle"></h3>
+          <p id="projectModalDescription"></p>
+        </div>
+      </div>
+    </dialog>
     <!-- contact -->
     <section class="contact container" id="contact">
       <div class="contact-heading">
