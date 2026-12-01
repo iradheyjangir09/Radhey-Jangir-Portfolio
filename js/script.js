@@ -53,6 +53,27 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Enable AOS only when it loads and motion is allowed.
+const revealItems = document.querySelectorAll("[data-reveal]");
+if (window.AOS && !reducedMotion) {
+  revealItems.forEach((element) => {
+    element.dataset.aos = element.dataset.reveal;
+    element.removeAttribute("data-reveal");
+  });
+  window.AOS.init({
+    duration: 600,
+    delay: 100,
+    easing: "ease-out-cubic",
+    once: true,
+    offset: 50,
+  });
+} else {
+  revealItems.forEach((element) => {
+    element.removeAttribute("data-reveal");
+  });
+}
+
 const statCounters = [...document.querySelectorAll(".stat-counter[data-target]")];
 const skillCards = [...document.querySelectorAll(".skill-card")];
 

@@ -10,6 +10,10 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
     <link rel="stylesheet" href="style.css" />
     <link
       rel="stylesheet"
@@ -57,7 +61,7 @@
     <main>
       <!-- home -->
       <section class="hero container" id="home">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal="fade-up">
           <div class="availability">
             <span class="status-dot"></span>
             <span>Available for work &amp; projects</span>
@@ -106,7 +110,7 @@
             </div>
           </div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal="fade-up">
           <div class="visual-backdrop"></div>
           <div class="visual-circle"></div>
           <img
@@ -131,7 +135,7 @@
     </main>
     <!-- about -->
     <section class="about" id="about">
-      <div class="about-layout container">
+      <div class="about-layout container" data-reveal="fade-up">
         <div>
           <div class="about-card">
             <span class="about-number">05</span>
@@ -174,7 +178,7 @@
         </div>
       </div>
       <div class="about-stats">
-        <div class="stats-grid container">
+        <div class="stats-grid container" data-reveal="fade-up">
           <div class="stat-item">
             <h3>
               <span class="stat-counter" data-target="10">0</span><span class="stat-plus">+</span>
@@ -204,12 +208,12 @@
     </section>
     <!-- skills -->
     <section class="skills container" id="skills">
-      <div class="skills-heading">
+      <div class="skills-heading" data-reveal="fade-up">
         <h2>Skills<span>.</span></h2>
         <p>Technologies I work with to build digital experiences.</p>
         <div class="skills-line"></div>
       </div>
-      <div class="skills-grid">
+      <div class="skills-grid" data-reveal="fade-up">
         <article class="skill-card">
           <div class="skill-icon">
             <img
@@ -421,13 +425,13 @@
     </section>
     <!-- experience -->
     <section class="experience container" id="experience">
-      <div class="experience-heading">
+      <div class="experience-heading" data-reveal="fade-up">
         <span class="experience-label">THE PATH SO FAR</span>
         <h2>Experience &amp; Education<span>.</span></h2>
         <p>A journey of learning, building and becoming a better developer.</p>
         <div class="experience-line"></div>
       </div>
-      <div class="experience-grid">
+      <div class="experience-grid" data-reveal="fade-up">
         <div class="experience-column">
           <div class="experience-column-heading">
             <div class="experience-icon">
@@ -558,7 +562,7 @@
     </section>
     <!-- projects -->
     <section class="projects container" id="projects">
-      <div class="projects-heading">
+      <div class="projects-heading" data-reveal="fade-up">
         <span class="projects-label">SELECTED WORK</span>
         <h2>Featured Projects<span>.</span></h2>
         <p>From ideas to code. From code to experiences.</p>
@@ -587,7 +591,7 @@
           Web Apps
         </button>
       </div>
-      <div class="projects-grid" aria-live="polite">
+      <div class="projects-grid" data-reveal="fade-up" aria-live="polite">
         <article class="project-card" data-category="website">
           <div class="project-visual">
             <div class="project-visual-top">
@@ -782,12 +786,12 @@
     </dialog>
     <!-- contact -->
     <section class="contact container" id="contact">
-      <div class="contact-heading">
+      <div class="contact-heading" data-reveal="fade-up">
         <span class="contact-label">GET IN TOUCH</span>
         <h2>Contact Me<span>.</span></h2>
         <div class="contact-line"></div>
       </div>
-      <div class="contact-grid">
+      <div class="contact-grid" data-reveal="fade-up">
         <div class="contact-left">
           <div class="contact-availability">
             <span class="availability-dot"></span>
@@ -948,13 +952,13 @@
     </section>
     <!-- faq -->
     <section class="faq container" id="faq">
-      <div class="faq-heading">
+      <div class="faq-heading" data-reveal="fade-up">
         <span class="faq-label"> CURIOUS ABOUT MY WORK? </span>
         <h2>Frequently Asked Questions<span>.</span></h2>
         <p>Everything you might want to know, in one place.</p>
         <div class="faq-line"></div>
       </div>
-      <div class="faq-accordion">
+      <div class="faq-accordion" data-reveal="fade-up">
         <article class="faq-item active">
           <button
             type="button"
@@ -1237,6 +1241,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square"></i>
       </a>
     </aside>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>

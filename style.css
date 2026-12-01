@@ -3,9 +3,6 @@
   padding: 0;
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
-}
 body {
   background-color: #f9faff;
   color: #25282b;
@@ -20,6 +17,9 @@ a {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+}
+[data-aos="fade-up"]:not(.aos-animate) {
+  transform: translateY(18px);
 }
 
 .header {
@@ -3400,10 +3400,6 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .header,
   .logo span {
     animation: none !important;
